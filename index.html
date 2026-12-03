@@ -661,6 +661,13 @@ html[data-role="captain"] #captainSec{display:block}
 .cap-valid{margin-top:12px;font-size:12px;color:var(--muted)}
 .cap-valid.ok{color:var(--win)}
 .cap-valid.bad{color:var(--loss)}
+.cap-count{margin:8px 0 0;font-size:12.5px;color:var(--ink-2)}
+.cap-cd{display:inline-flex;align-items:baseline;gap:1px;font-variant-numeric:tabular-nums;color:var(--sun);font-weight:650}
+.cap-cd b{display:inline-block;min-width:2ch;text-align:center}
+.cap-cd b.tick{animation:cdTick .35s ease}
+.cap-count-date{color:var(--muted)}
+.cap-notice{margin:6px 0 0;font-size:11.5px;color:var(--muted)}
+@keyframes cdTick{from{transform:translateY(.5em);opacity:.15}to{transform:none;opacity:1}}
 .cap-acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
 .cap-code{width:100%;min-height:64px;margin-top:8px;font-family:ui-monospace,Menlo,monospace;font-size:11px;
   border:1px solid var(--line-2);border-radius:8px;background:var(--input-bg);color:var(--ink);padding:8px;resize:vertical}
@@ -768,7 +775,7 @@ html[data-role="captain"] #captainSec{display:block}
           <tr>
             <th scope="row">变动</th>
             <td>12 月 4 日 0 点公布并锁死，4 场沿用</td>
-            <td>赛前对 4 个对手各报一套，12 月 10 日 0 点后锁死（每人 2–3 场）</td>
+            <td>赛前对 4 个对手各报一套，12 月 10 日 22:30后锁死（每人 2–3 场）</td>
           </tr>
           <tr>
             <th scope="row">计分</th>
@@ -842,7 +849,7 @@ html[data-role="captain"] #captainSec{display:block}
           </div>
           <div class="r2-step">
             <b>2 · 截止公布</b>
-            <i>12 月 10 日 0 点截止后，5 队 4 场阵容一起公布并锁死；没交或不合规的由系统 <b>随机补齐</b>。</i>
+            <i>12 月 10 日 22:30截止后，5 队 4 场阵容一起公布并锁死；没交或不合规的由系统 <b>随机补齐</b>。</i>
           </div>
           <div class="r2-step">
             <b>3 · 现场直接亮阵</b>
@@ -965,7 +972,7 @@ html[data-role="captain"] #captainSec{display:block}
         <div class="rg-card">
           <b>普通队员 · 只做 2 件事</b>
           <ol>
-            <li>按队长通知，在 12 月 4 日 0 点前定好第一轮女搭档；12 月 10 日 0 点前确认第二轮 4 套阵容。</li>
+            <li>按队长通知，在 12 月 4 日 0 点前定好第一轮女搭档；12 月 10 日 22:30前确认第二轮 4 套阵容。</li>
             <li>现场看「赛程」页提示上场打球，不用算分也不用自己记先后。</li>
           </ol>
         </div>
@@ -973,7 +980,7 @@ html[data-role="captain"] #captainSec{display:block}
           <b>队长 · 多做 2 件事</b>
           <ol>
             <li>12 月 4 日 0 点前把本队第一轮 3 组混双报给组织者（已截止）。</li>
-            <li>12 月 10 日 0 点前用队长专属链接填好对 4 个对手的第二轮阵容（每人 2–3 场），提交后由组织者统一公布。</li>
+            <li>12 月 10 日 22:30前用队长专属链接填好对 4 个对手的第二轮阵容（每人 2–3 场），提交后由组织者统一公布。</li>
           </ol>
         </div>
       </div>
@@ -983,7 +990,7 @@ html[data-role="captain"] #captainSec{display:block}
         <li>参赛 30 人，15 男、15 女；男子 A / B / C 档各 5 人，女子 A / B / C 档各 5 人。</li>
         <li>共 5 支队伍，每队配置男 A/B/C + 女 A/B/C 各 1 人。<strong>分档抽签只用于分出 5 个队（已完成），对阵与上场顺序不抽签。</strong></li>
         <li>第一轮三组混双以男 A/B/C 分别作为混双 A/B/C 的对位基准，队内 3 名女生不限档位自由搭配（例如男 C 可以搭女 B，依然算混双 C）。</li>
-        <li>第一轮 12 月 4 日 0 点截止并公布；第二轮 4 套阵容 12 月 10 日 0 点截止并公布。队长用专属链接提交，截止前可随时改，公布后锁死，开赛后全程不再变动。没交或不合规的由系统随机补齐。</li>
+        <li>第一轮 12 月 4 日 0 点截止并公布；第二轮 4 套阵容 12 月 10 日 22:30截止并公布。队长用专属链接提交，截止前可随时改，公布后锁死，开赛后全程不再变动。没交或不合规的由系统按第一轮搭档随机补齐。</li>
       </ul>
 
       <h3>二、队伍对抗（5 队单循环，合计 10 场）</h3>
@@ -997,7 +1004,7 @@ html[data-role="captain"] #captainSec{display:block}
       <p style="margin-top:8px"><b>第二轮</b></p>
       <ol>
         <li>赛前按 4 个对手各定一套：挑 2 男、2 女（另外 1 男 1 女本场休息），不限档位自由配对（可拆原搭档），自定谁是混双 A、谁是混双 B。</li>
-        <li>4 套阵容在 12 月 10 日 0 点前用队长链接提交，截止后公布并锁死；现场直接亮阵，混双 A 对 A、B 对 B 开打，不再临时讨论。截止未交或不合规的由系统按 2/3/3 随机补齐。</li>
+        <li>4 套阵容在 12 月 10 日 22:30前用队长链接提交，截止后公布并锁死；现场直接亮阵，混双 A 对 A、B 对 B 开打，不再临时讨论。截止未交或不合规的由系统按第一轮搭档随机补齐（每人 2–3 场）。</li>
         <li>出场次数：每队共打 4 场，每名队员全程第二轮至少参加 2 场、至多 3 场（4 场下来男/女各 3 人必然是 1 人打 2 场、2 人打 3 场）。</li>
         <li>起始分：混双 A、混双 B 两局，均以本队第一轮总分 S 作为各自起始分（第一轮分数在两组里各带入一次）。</li>
         <li>混双 A、混双 B 两组各自独立计分、独立判定终止；亮阵锁单后有 2 片空场且 8 人同空时优先同时开赛，凑不上双场或另一组有队员在场时允许拆场先打不空等；先打完的一局立刻释放该片场地与 4 名队员。</li>
@@ -1021,7 +1028,7 @@ html[data-role="captain"] #captainSec{display:block}
         <tr><td>本场总分</td><td>第二轮两局结束比分相加（第一轮 S 只作起分，不另计入）</td></tr>
         <tr><td>胜负积分</td><td>胜 3 分 · 平 1 分 · 负 0 分</td></tr>
         <tr><td>发球与站位</td><td>每局丢球挑边；全程偶右奇左站位发球（第二轮按 S 奇偶站位）</td></tr>
-        <tr><td>报阵与公布</td><td>第一轮 12-04 00:00 截止并公布 · 第二轮 12-10 00:00 截止并公布（缺报随机补齐）</td></tr>
+        <tr><td>报阵与公布</td><td>第一轮 12-04 00:00 截止并公布 · 第二轮 12-10 22:30 截止并强制公布（缺报按第一轮搭档随机补位）</td></tr>
         <tr><td>排名顺位</td><td>积分 → 累计净胜分 → 相互胜负 → 累计总得分 → 第一轮累计 S</td></tr>
       </table>
 
@@ -1032,7 +1039,7 @@ html[data-role="captain"] #captainSec{display:block}
         <div class="q"><b>男 C 可以搭女 B 吗？需要队内排谁先上场吗？</b>
           <p>可以。男 A、男 B、男 C 分别固定对应混双 A、B、C，3 名女生不限档位自由搭配，例如男 C 搭女 B 依然算混双 C。第一轮 12 月 4 日 0 点截止并公布，公布后锁死。第一轮三组谁空闲有空场就先打，不用队内排先后顺序。</p></div>
         <div class="q"><b>第二轮什么时候报阵？现场还能改吗？</b>
-          <p>赛前就要定：每队对 4 个对手各报一套 2 男 2 女 + 混双 A/B，队长用自己的链接随时改，12 月 10 日 0 点截止后公布并锁死。现场直接按报好的阵容亮阵开打，不再临时讨论。</p></div>
+          <p>赛前就要定：每队对 4 个对手各报一套 2 男 2 女 + 混双 A/B，队长用自己的链接随时改，12 月 10 日 22:30截止后公布并锁死。现场直接按报好的阵容亮阵开打，不再临时讨论。</p></div>
         <div class="q"><b>第二轮每人 2–3 场怎么排最省心？</b>
           <p>4 场里每场 3 男上 2、3 女上 2，所以男/女各 3 人必然是 1 人打 2 场、2 人打 3 场：每人至少歇 1 场、最多歇 2 场。队长填报页会实时显示每人场次，不到 2 场或超过 3 场不给提交。</p></div>
         <div class="q"><b>没报、报晚了或者报错了怎么办？</b>
@@ -1087,7 +1094,7 @@ html[data-role="captain"] #captainSec{display:block}
 
 <script>
 /* 构建时替换：口令校验哈希 / 头像表 / 初始数据 / 页面版本号 */
-window.__BUILD_ID__ = "3d944b888161";
+window.__BUILD_ID__ = "bfd983661532";
 window.__ADMIN_HASH__ = "6c9807c414a6a4221682f473c1cc6e666c52be678797c1edc79cee3b55089c34";
 window.__API_BASE__ = "https://doujuan-cup-api.pages.dev/api";
 window.__TEAM_HASHES__ = {"T1":"648d2d4392e59cdeca809fd4bca05a12510c0af6e7b504bf3d50934b225c6e7f","T2":"34fb2a395bc057bd3338a64cd4f9f0647ab695a8a127ce7ec914c46536fac46b","T3":"1272d37171b1cc5d32151304ca81c040e17ebdc0b2be601c1463f32dffa3c346","T4":"25d8ce255a41ce73279429aa937428f36ac38d0876fef97f4c9d5065eeefcf35","T5":"892b9657f111d69fdb536e2149cd5f6a72c08638bcb8ec24f1518986c3d41f1e"};
@@ -1124,17 +1131,28 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
   const CAPTAIN_STORE = 'dj-captain-';
   const SUB_V = 3;
   const R1_DUE = '2026-12-04T00:00:00+08:00';
-  const R2_DUE = '2026-12-10T00:00:00+08:00';
+  const R2_SHOW = '2026-12-10T22:30:00+08:00'; /* 对外展示的截止时间 */
+  const R2_DUE = '2026-12-10T22:31:00+08:00'; /* 实际锁死/自动公布，留 1 分钟同步余量 */
   const PUBLIC_URL = 'https://cooperzhuang.github.io/doujuan-cup/';
   /* 队长提交收件（Cloudflare Pages Functions）；构建时注入，为空则队长页不显示提交入口 */
   const API_BASE = (window.__API_BASE__ || '').replace(/\/$/, '');
   const CHANGELOG = [
     {
+      id: '20261204-r2-2230',
+      at: '2026-12-04 01:10',
+      title: '第二轮截止改到 12 月 10 日 22:30，到点强制公布，未交按第一轮搭档随机补位',
+      items: [
+        '队长页新增滚动倒计时（按服务器时间校正设备时钟差），展示到 22:30；实际锁死与自动公布在 22:31，留 1 分钟提交同步。',
+        '到点管理端未操作也会自动公布；缺报或不合规的队伍由系统按第一轮原搭档随机补位，每人仍是 2–3 场。',
+        '截止后管理端不能再改第二轮阵容，云端提交接口同时拒绝新提交。'
+      ]
+    },
+    {
       id: '20261204-reveal-split',
       at: '2026-12-04 00:30',
       title: '第一轮与第二轮分开公布，去掉提交码，配对显示统一对齐',
       items: [
-        '第一轮混双与赛程 12 月 4 日 0 点公布、第二轮阵容 12 月 10 日 0 点公布，两个开关互不影响；第一轮公布后对外数据里不带第二轮预录。',
+        '第一轮混双与赛程 12 月 4 日 0 点公布、第二轮阵容 12 月 10 日 22:30公布，两个开关互不影响；第一轮公布后对外数据里不带第二轮预录。',
         '队长只保留云端提交，不再生成或转发提交码；管理端自动同步。',
         '队长页、赛程卡、队伍卡的配对统一为男/女两行，头像与名字对齐，缺人时留空头像占位。',
         '队长页新增「完全随机」与「按原搭档随机」两个一键排阵。'
@@ -1156,7 +1174,7 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
       title: '第二轮改赛前报阵：队长专属链接填报，截止公布，缺报随机补齐',
       items: [
         '队长用 5 个专属链接（一队一个密钥）对 4 个对手各报一套第二轮阵容，互相看不到；页面实时校验每人 2–3 场，提交后管理端自动同步。',
-        '第一轮 12-04 00:00、第二轮 12-10 00:00 截止；截止未交或不合规的由系统按 2/3/3 随机补齐后再公开。',
+        '第一轮 12-04 00:00、第二轮 12-10 22:30 截止（22:31 锁死同步）；到点强制公布，未交或不合规的按第一轮搭档随机补位。',
         '管理端新增按队汇总与云端同步；赛前即可预录第二轮阵容，排场与录分仍等第一轮打完。',
         '伤退替补改为优先顶上本队本轮轮休队员（临时不受每人 3 场上限）。'
       ]
@@ -1323,6 +1341,8 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
     clearTimeout(toast._t);
     toast._t = setTimeout(() => t.classList.remove('show'), 3600);
   }
+  /* 设备时钟可能有偏差：用 data.json/API 响应头里的服务器时间校正倒计时与截止判断 */
+  function nowAdj() { return Date.now() + (Number(window.__CLOCK_SKEW__) || 0); }
   function bjParts(ms) {
     const t = new Date((ms == null ? Date.now() : ms) + 8 * 3600000);
     const pad = (n) => ('0' + n).slice(-2);
@@ -2437,12 +2457,12 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
     }
     if (!scheduleVisible()) {
       renderSchedule();
-      box.innerHTML = '<div class="tie"><p class="empty">赛程与第一轮混双组合将于 12 月 4 日 0 点公布，第二轮阵容 12 月 10 日 0 点公布。<br>你可以先点上方「演示模式」提前熟悉赛制与计分流程。</p></div>';
+      box.innerHTML = '<div class="tie"><p class="empty">赛程与第一轮混双组合将于 12 月 4 日 0 点公布，第二轮阵容 12 月 10 日 22:30公布。<br>你可以先点上方「演示模式」提前熟悉赛制与计分流程。</p></div>';
       return;
     }
     renderSchedule();
     const r2Note = state.revealed && !state.r2Public && role !== 'admin' && !demo
-      ? '<div class="ties-note">第二轮阵容 12 月 10 日 0 点公布</div>' : '';
+      ? '<div class="ties-note">第二轮阵容 12 月 10 日 22:30公布</div>' : '';
     box.innerHTML = r2Note + order().map(function (id, i) { return tieCard(id, i); }).join('');
   }
 
@@ -2649,7 +2669,7 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
     html += '<div class="adm-block"><div class="adm-h"><span class="step">5</span><h3>第二轮阵容（队长填报）</h3>' +
       '<span class="st ' + (collected === subTeams.length ? 'ok' : '') + '">' +
       (subTeams.length ? (collected === subTeams.length ? '5 队齐' : '已齐 ' + collected + '/' + subTeams.length) : '待抽签') +
-      ' · 截止 12-10 00:00' + (r2DuePassed() ? '（已截止）' : '') + '</span></div>' +
+      ' · 截止 12-10 22:30' + (r2DuePassed() ? '（已截止）' : '') + '</span></div>' +
       '<p class="adm-note">队长用专属链接填 4 场（每人 2–3 场），填完自动提交到本页。' +
       '截止后未交或不合规的，点「随机补齐」。</p>';
     subTeams.forEach(function (tid) {
@@ -2702,7 +2722,7 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
       '<div class="rev-info"><b>第二轮阵容 · ' + (state.r2Public ? '已公开' : '未公开') + '</b>' +
       '<span>' + (state.r2Public
         ? '所有人能看到 5 队对 4 个对手的第二轮阵容；如需撤回可点右侧按钮。'
-        : '12 月 10 日 0 点公布；在此之前第二轮预录不会写进对外数据。') + '</span></div>' +
+        : '12 月 10 日 22:30公布；在此之前第二轮预录不会写进对外数据。') + '</span></div>' +
       '<button class="btn' + (state.r2Public ? '' : ' primary') + '" data-act="toggle-r2">' +
       (state.r2Public ? '撤回第二轮公布' : '公布第二轮阵容') + '</button></div>' +
       (!state.revealed && !sealKeyGet()
@@ -3062,9 +3082,9 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
     const next = typeof forceVal === 'boolean' ? forceVal : !state.r2Public;
     if (next === !!state.r2Public) return next;
     if (typeof forceVal !== 'boolean') {
-      const early = next && Date.now() < tsMs(R2_DUE);
+      const early = next && nowAdj() < tsMs(R2_DUE);
       const msg = next
-        ? '确认公布第二轮阵容？' + (early ? '（现在还没到 12 月 10 日 0 点）' : '') +
+        ? '确认公布第二轮阵容？' + (early ? '（现在还没到 12 月 10 日 22:30）' : '') +
           '公布后所有人立刻看到 5 队对 4 个对手的阵容；没交齐的队伍建议先在下方点「随机补齐」。'
         : '确认撤回第二轮公布？撤回后第二轮阵容恢复仅管理员可见。';
       if (!confirm(msg)) return !!state.r2Public;
@@ -3194,8 +3214,8 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
   /* ---------------- 队长填报（第二轮赛前报阵） ---------------- */
   /* 测试/演示可关掉截止锁：node test 里会置 window.__DUE_LOCK__ = false */
   function dueLockOff() { return window.__DUE_LOCK__ === false; }
-  function r1DuePassed() { return dueLockOff() ? false : Date.now() >= tsMs(R1_DUE); }
-  function r2DuePassed() { return dueLockOff() ? false : Date.now() >= tsMs(R2_DUE); }
+  function r1DuePassed() { return dueLockOff() ? false : nowAdj() >= tsMs(R1_DUE); }
+  function r2DuePassed() { return dueLockOff() ? false : nowAdj() >= tsMs(R2_DUE); }
   function parseCaptainHash() {
     const h = String(location.hash || '').replace(/^#/, '');
     if (!h) return null;
@@ -3236,6 +3256,44 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
     for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
     return ('00000000' + h.toString(16)).slice(-8);
   }
+  /* 滚动倒计时（按服务器时间校正；展示到 22:30，实际锁死 22:31） */
+  let capCdTimer = null;
+  function pad2(n) { return ('0' + n).slice(-2); }
+  function capCdHtml() {
+    const left = Math.max(0, tsMs(R2_SHOW) - nowAdj());
+    const d = Math.floor(left / 86400000);
+    const h = Math.floor((left % 86400000) / 3600000);
+    const m = Math.floor((left % 3600000) / 60000);
+    const s = Math.floor((left % 60000) / 1000);
+    return '<b data-u="d">' + d + '</b>天 <b data-u="h">' + pad2(h) + '</b>:<b data-u="m">' + pad2(m) + '</b>:<b data-u="s">' + pad2(s) + '</b>';
+  }
+  function capCountdownStart() {
+    if (capCdTimer) { clearInterval(capCdTimer); capCdTimer = null; }
+    const tick = function () {
+      const box = document.getElementById('capCd');
+      if (!box) { clearInterval(capCdTimer); capCdTimer = null; return; }
+      const left = Math.max(0, tsMs(R2_SHOW) - nowAdj());
+      if (left <= 0) { box.textContent = '已到截止时间'; clearInterval(capCdTimer); capCdTimer = null; return; }
+      const d = Math.floor(left / 86400000);
+      const h = Math.floor((left % 86400000) / 3600000);
+      const m = Math.floor((left % 3600000) / 60000);
+      const s = Math.floor((left % 60000) / 1000);
+      const set = function (u, v) {
+        const el = box.querySelector('[data-u="' + u + '"]');
+        if (!el) return;
+        const str = String(v);
+        if (el.textContent === str) return;
+        el.textContent = str;
+        el.classList.remove('tick');
+        void el.offsetWidth;
+        el.classList.add('tick');
+      };
+      set('d', d); set('h', pad2(h)); set('m', pad2(m)); set('s', pad2(s));
+    };
+    tick();
+    capCdTimer = setInterval(tick, 1000);
+  }
+
   /* 草稿里每一场：{A:[男档,女档], B:[男档,女档]}，与提交载荷一致 */
   function capDraftLoad(team) {
     try {
@@ -3507,14 +3565,15 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
     const locked = r2DuePassed();
     const probs = capProblems(team.id, d);
     const opps = capOpponents(team.id);
-    const leftMs = tsMs(R2_DUE) - Date.now();
-    const leftTxt = locked ? '已截止（12-10 00:00）' : '截止 12-10 00:00（还剩 ' +
-      Math.max(0, Math.floor(leftMs / 86400000)) + ' 天 ' + Math.max(0, Math.floor(leftMs % 86400000 / 3600000)) + ' 小时）';
     let html = '<div class="cap-wrap">' +
       '<div class="cap-head"><span class="cap-tag">队长填报 · 仅本队可见</span>' +
       '<h2>' + esc(team.name) + '</h2>' +
-      '<p class="cap-sub">第二轮：对 4 个对手各配 2 组混双（每组 1 男 + 1 女），每人全程 2–3 场；灰掉的按钮表示该队员已在本场另一组、再选会超出 2–3 场，或会让剩余场次凑不齐（标「必上」的队员必须在剩余场次上场）。' +
-      '<br>' + esc(leftTxt) + '</p></div>';
+      '<p class="cap-sub">第二轮：对 4 个对手各配 2 组混双（每组 1 男 + 1 女），每人全程 2–3 场；灰掉的按钮表示该队员已在本场另一组、再选会超出 2–3 场，或会让剩余场次凑不齐（标「必上」的队员必须在剩余场次上场）。</p>' +
+      (locked
+        ? '<p class="cap-notice">已到截止时间，阵容锁定。</p>'
+        : '<p class="cap-count">距截止 <span class="cap-cd" id="capCd">' + capCdHtml() + '</span> <span class="cap-count-date">· 12 月 10 日 22:30</span></p>' +
+          '<p class="cap-notice">到点强制公布；没提交或不合规的，按第一轮搭档随机补位。</p>') +
+      '</div>';
 
     if (!r1DuePassed()) {
       html += '<div class="cap-card"><div class="cap-h"><b>第一轮 · 3 组混双</b><span>12-04 00:00 截止</span></div>' +
@@ -3567,6 +3626,7 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
       '本页只有你手里的链接能打开，其他人看不到你的阵容。</p></div>';
     sec.innerHTML = html;
     sec.dataset.team = team.id;
+    capCountdownStart();
   }
   function renderCaptainError(msg) {
     document.documentElement.setAttribute('data-role', 'captain');
@@ -3885,6 +3945,13 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
     }, 15000);
   }
 
+  /* 系统补位：按第一轮原搭档随机（每人 2–3 场） */
+  function keepFillPayload(team, seed) {
+    const d = { v: 2, r1: {}, r2: {} };
+    const draft = capRandomKeepPairs(team, d, seed);
+    return { v: SUB_V, t: team, at: isoBJ(), r2: draft.r2, random: true };
+  }
+
   function randomFillMissing() {
     if (role !== 'admin' || demo) return 0;
     const missing = teamIds().filter(function (tid) { const s = subStatus(tid); return s.done < s.total; });
@@ -3893,7 +3960,7 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
     let ok = 0;
     const seed = Date.now() >>> 0;
     missing.forEach(function (tid, i) {
-      try { applySubmission(randomFillTeam(tid, seed + i * 0x9e3779b9)); state.subs[tid].src = 'random'; ok++; } catch (e) {}
+      try { applySubmission(keepFillPayload(tid, seed + i * 0x9e3779b9)); state.subs[tid].src = 'random'; ok++; } catch (e) {}
     });
     save();
     render();
@@ -4444,12 +4511,12 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
   /* 到截止时间自动公布（管理端页面开着时生效） */
   function autoRevealDue() {
     if (role !== 'admin' || demo || dueLockOff()) return false;
-    if (!state.revealed && Date.now() >= tsMs(R1_DUE) && (state.mixed || state.order.length)) {
+    if (!state.revealed && nowAdj() >= tsMs(R1_DUE) && (state.mixed || state.order.length)) {
       toggleReveal(true);
       toast('已到截止时间，自动公布第一轮混双与赛程');
       return true;
     }
-    if (state.revealed && !state.r2Public && Date.now() >= tsMs(R2_DUE)) {
+    if (state.revealed && !state.r2Public && nowAdj() >= tsMs(R2_DUE)) {
       toggleR2Public(true);
       toast('已到截止时间，自动公布第二轮阵容');
       return true;
@@ -4596,6 +4663,8 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
       let pub = null;
       try {
         const r = await fetch(DATA_PATH + '?t=' + Date.now(), { cache: 'no-store' });
+        const dh = r.headers.get('date');
+        if (dh) window.__CLOCK_SKEW__ = Date.parse(dh) - Date.now();
         if (r.ok) { const j = await r.json(); if (j && j.v === 1) pub = j; }
       } catch (e) { /* file:// 或离线 */ }
       state = ensureState(pub || window.__INITIAL_DATA__ || emptyState());
@@ -4610,6 +4679,8 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
     let remote = null;
     try {
       const r = await fetch(DATA_PATH + '?t=' + Date.now(), { cache: 'no-store' });
+      const dh = r.headers.get('date');
+      if (dh) window.__CLOCK_SKEW__ = Date.parse(dh) - Date.now();
       if (r.ok) { const j = await r.json(); if (j && j.v === 1) remote = j; }
     } catch (e) { /* file:// 或离线 */ }
     let remoteUnsealed = false;
@@ -4719,6 +4790,8 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
     capPayload: capPayload,
     capProblems: capProblems,
     capMust: capMust,
+    keepFillPayload: keepFillPayload,
+    R2_SHOW: R2_SHOW,
     capOriginalPairs: capOriginalPairs,
     capRandomKeepPairs: capRandomKeepPairs,
     capCanSet: capCanSet,
