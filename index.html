@@ -1077,7 +1077,7 @@ html[data-role="captain"] #captainSec{display:block}
 
 <script>
 /* 构建时替换：口令校验哈希 / 头像表 / 初始数据 / 页面版本号 */
-window.__BUILD_ID__ = "5d1d534180bf";
+window.__BUILD_ID__ = "747b0abac779";
 window.__ADMIN_HASH__ = "6c9807c414a6a4221682f473c1cc6e666c52be678797c1edc79cee3b55089c34";
 window.__API_BASE__ = "https://doujuan-cup-api.pages.dev/api";
 window.__TEAM_HASHES__ = {"T1":"3cc031f019500587844f25b903531781dfe3d890f62d3bf0b45e7d2d98522a31","T2":"8ed8b80df69fa3671819062679b02235f1e7c9f460dab3612392ff097e114197","T3":"eaeba9f22a09147cea3b0478c04a8596aa875a9b749edca40a7f758fbf9dbceb","T4":"4bf0bb5b304c9d7b447ad99af145b25c38d0cb0cbca524617112f12202324612","T5":"3865ed27e47f213c3025d880e1ede239507fb0f8710cc5bc921a30aeef437e7a"};
@@ -1120,6 +1120,16 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
   const API_BASE = (window.__API_BASE__ || '').replace(/\/$/, '');
   const CHANGELOG = [
     {
+      id: '20261204-reveal-split',
+      at: '2026-12-04 00:30',
+      title: '第一轮与第二轮分开公布，去掉提交码，配对显示统一对齐',
+      items: [
+        '第一轮混双与赛程 12 月 4 日 0 点公布、第二轮阵容 12 月 10 日 0 点公布，两个开关互不影响；第一轮公布后对外数据里不带第二轮预录。',
+        '队长只保留云端提交，不再生成或转发提交码；管理端自动同步。',
+        '队长页、赛程卡、队伍卡的配对统一为男/女两行，头像与名字对齐，缺人时留空头像占位。'
+      ]
+    },
+    {
       id: '20261203-r2-pair-ui',
       at: '2026-12-03 22:55',
       title: '第二轮填报改成两组直接配对：对手名单可查、超出场次直接置灰',
@@ -1132,7 +1142,7 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
     {
       id: '20261203-r2-presubmit',
       at: '2026-12-03 22:10',
-      title: '第二轮改赛前报阵：队长专属链接填报，截止统一公开，缺报随机补齐',
+      title: '第二轮改赛前报阵：队长专属链接填报，截止公布，缺报随机补齐',
       items: [
         '队长用 5 个专属链接（一队一个密钥）对 4 个对手各报一套第二轮阵容，互相看不到；页面实时校验每人 2–3 场，提交后管理端自动同步。',
         '第一轮 12-04 00:00、第二轮 12-10 00:00 截止；截止未交或不合规的由系统按 2/3/3 随机补齐后再公开。',
@@ -2151,7 +2161,9 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
       '<span class="val" data-s>' + (s ? s.h + ' : ' + s.a : '—') + '</span></div>';
 
     /* 第二轮 */
-    html += '<div class="lbl">第二轮 · 赛前已定 2 男 2 女 · 各自 S 起分 · 先到 55 分</div>';
+    html += '<div class="lbl">第二轮 · ' + (state.revealed && !state.r2Public && role !== 'admin' && !demo
+      ? '阵容 12 月 10 日 0 点公布'
+      : '赛前已定 2 男 2 女 · 各自 S 起分 · 先到 55 分') + '</div>';
     html += '<div class="r2tool">';
     ['home', 'away'].forEach(function (side) {
       const team = side === 'home' ? sd.home : sd.away;
@@ -2988,22 +3000,28 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
     if (next === !!state.revealed) return next;
     if (typeof forceVal !== 'boolean') {
       const msg = next
-        ? '确认现在对外公布？公布后所有人立刻看到 10 场赛程、第一轮混双与第二轮预录阵容；没交齐的队伍建议先随机补齐。'
-        : '确认撤回公布？撤回后仅管理员可见，非管理员将被隐藏。';
+        ? '确认公布第一轮混双与赛程？公布后所有人立刻看到 10 场赛程与 5 队第一轮混双；第二轮阵容仍保持未公开。'
+        : '确认撤回第一轮公布？撤回后赛程与第一轮混双恢复仅管理员可见，第二轮阵容的公布状态不受影响。';
       if (!confirm(msg)) return !!state.revealed;
     }
     state.revealed = next;
     if (next) delete state.sealed;
     save();
     render();
-    toast(next ? '已公布第一轮混双与赛程' : '已切换为仅管理员可见');
+    toast(next ? '已公布第一轮混双与赛程' : '第一轮公布已撤回');
     return next;
   }
   function toggleR2Public(forceVal) {
     if (role !== 'admin' || demo) return false;
     const next = typeof forceVal === 'boolean' ? forceVal : !state.r2Public;
-    if (next && Date.now() < tsMs(R2_DUE)) {
-      if (!confirm('还没到 12 月 10 日 0 点，现在公布第二轮阵容？')) return false;
+    if (next === !!state.r2Public) return next;
+    if (typeof forceVal !== 'boolean') {
+      const early = next && Date.now() < tsMs(R2_DUE);
+      const msg = next
+        ? '确认公布第二轮阵容？' + (early ? '（现在还没到 12 月 10 日 0 点）' : '') +
+          '公布后所有人立刻看到 5 队对 4 个对手的阵容；没交齐的队伍建议先在下方点「随机补齐」。'
+        : '确认撤回第二轮公布？撤回后第二轮阵容恢复仅管理员可见。';
+      if (!confirm(msg)) return !!state.r2Public;
     }
     state.r2Public = next;
     save();
