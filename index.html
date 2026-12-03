@@ -628,15 +628,17 @@ html[data-role="captain"] #captainSec{display:block}
 .cap-pk{font-size:11px;font-weight:600;color:var(--sun);min-width:46px;white-space:nowrap}
 .cap-opp{display:flex;gap:6px;align-items:flex-start;margin:2px 0 7px;font-size:11px;color:var(--ink-2)}
 .cap-opp .gk{width:26px;flex:none;color:var(--muted)}
-.cap-opp-line{display:flex;flex-wrap:wrap;gap:3px 9px;align-items:center;line-height:1.8}
-.cap-og{color:var(--muted);font-size:10px}
+.cap-opp-rows{flex:1 1 auto;min-width:0}
+.cap-opp-row{display:flex;flex-wrap:wrap;gap:3px 9px;align-items:center;line-height:1.8}
+.cap-og{color:var(--muted);font-size:10px;width:14px;flex:none}
 .cap-opp-chip{display:inline-flex;align-items:center;gap:3px}
 .cap-opp-chip .av{width:14px;height:14px;font-size:7px}
 .cap-opp-chip b{font-weight:400}
 .cap-opp-chip i{font-style:normal;font-size:9px;color:var(--muted)}
-.cap-pairline{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-top:3px}
-.cap-plus{font-size:12px;color:var(--muted);padding:0 1px}
-.cap-lockm{font-size:12px;color:var(--ink-2);min-width:52px}
+.cap-pairline{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:4px 8px;margin-top:6px}
+.cap-pairside{flex:1 1 auto;min-width:0}
+.cap-pk{padding-top:2px}
+.cap-lockm{font-size:12px;color:var(--ink-2);width:76px;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cap-pair{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:7px;font-size:11.5px}
 .cap-pair .pk{font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 4px}
 .cap-pair b{font-weight:500}
@@ -653,6 +655,7 @@ html[data-role="captain"] #captainSec{display:block}
 .cap-code{width:100%;min-height:64px;margin-top:8px;font-family:ui-monospace,Menlo,monospace;font-size:11px;
   border:1px solid var(--line-2);border-radius:8px;background:var(--input-bg);color:var(--ink);padding:8px;resize:vertical}
 .chip.dim{opacity:.45}
+.av-empty{background:var(--line-2);opacity:.35}
 .chip.off{opacity:.32;cursor:not-allowed}
 .chip.off:hover{border-color:var(--line);color:inherit}
 </style>
@@ -1021,7 +1024,7 @@ html[data-role="captain"] #captainSec{display:block}
         <div class="q"><b>第二轮什么时候报阵？现场还能改吗？</b>
           <p>赛前就要定：每队对 4 个对手各报一套 2 男 2 女 + 混双 A/B，队长用自己的链接随时改，12 月 10 日 0 点截止后公布并锁死。现场直接按报好的阵容亮阵开打，不再临时讨论。</p></div>
         <div class="q"><b>第二轮每人 2–3 场怎么排最省心？</b>
-          <p>4 场里每场 3 男上 2、3 女上 2，所以男/女各 3 人必然是 1 人打 2 场、2 人打 3 场：每人至少歇 1 场、最多歇 2 场。队长填报页会实时显示每人场次，不到 2 场或超过 3 场不给生成提交码。</p></div>
+          <p>4 场里每场 3 男上 2、3 女上 2，所以男/女各 3 人必然是 1 人打 2 场、2 人打 3 场：每人至少歇 1 场、最多歇 2 场。队长填报页会实时显示每人场次，不到 2 场或超过 3 场不给提交。</p></div>
         <div class="q"><b>没报、报晚了或者报错了怎么办？</b>
           <p>截止前随时用队长链接改；截止没交，或 4 场里有人少于 2 场 / 多于 3 场的，由系统按 2/3/3 随机补齐后再公开。公布后不再接受改阵，现场只处理伤退替补。</p></div>
         <div class="q"><b>第一轮的比分算进本场总分吗？平局怎么算？</b>
@@ -1074,7 +1077,7 @@ html[data-role="captain"] #captainSec{display:block}
 
 <script>
 /* 构建时替换：口令校验哈希 / 头像表 / 初始数据 / 页面版本号 */
-window.__BUILD_ID__ = "5cc0e36dd536";
+window.__BUILD_ID__ = "5d1d534180bf";
 window.__ADMIN_HASH__ = "6c9807c414a6a4221682f473c1cc6e666c52be678797c1edc79cee3b55089c34";
 window.__API_BASE__ = "https://doujuan-cup-api.pages.dev/api";
 window.__TEAM_HASHES__ = {"T1":"3cc031f019500587844f25b903531781dfe3d890f62d3bf0b45e7d2d98522a31","T2":"8ed8b80df69fa3671819062679b02235f1e7c9f460dab3612392ff097e114197","T3":"eaeba9f22a09147cea3b0478c04a8596aa875a9b749edca40a7f758fbf9dbceb","T4":"4bf0bb5b304c9d7b447ad99af145b25c38d0cb0cbca524617112f12202324612","T5":"3865ed27e47f213c3025d880e1ede239507fb0f8710cc5bc921a30aeef437e7a"};
@@ -1113,7 +1116,7 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
   const R1_DUE = '2026-12-04T00:00:00+08:00';
   const R2_DUE = '2026-12-10T00:00:00+08:00';
   const PUBLIC_URL = 'https://cooperzhuang.github.io/doujuan-cup/';
-  /* 队长提交收件（Cloudflare Pages Functions）；构建时注入，为空则只用提交码 */
+  /* 队长提交收件（Cloudflare Pages Functions）；构建时注入，为空则队长页不显示提交入口 */
   const API_BASE = (window.__API_BASE__ || '').replace(/\/$/, '');
   const CHANGELOG = [
     {
@@ -1123,7 +1126,7 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
       items: [
         '每场直接按「混双 A / 混双 B」各选 1 男 1 女，选完一个位置就能看出和谁搭档，不再先选 4 个人再猜配对。',
         '每张对手卡列出该队 3 男 3 女与档位，填报时可直接对照。',
-        '某队员已打满 3 场、或再选就会让剩余场次排不完整时，按钮直接置灰不可点，不再等生成提交码才报错。'
+        '某队员已打满 3 场、或再选就会让剩余场次排不完整时，按钮直接置灰不可点，不再等提交才报错。'
       ]
     },
     {
@@ -1131,9 +1134,9 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
       at: '2026-12-03 22:10',
       title: '第二轮改赛前报阵：队长专属链接填报，截止统一公开，缺报随机补齐',
       items: [
-        '队长用 5 个专属链接（一队一个密钥）对 4 个对手各报一套第二轮阵容，互相看不到；页面实时校验每人 2–3 场，生成提交码交管理端导入。',
+        '队长用 5 个专属链接（一队一个密钥）对 4 个对手各报一套第二轮阵容，互相看不到；页面实时校验每人 2–3 场，提交后管理端自动同步。',
         '第一轮 12-04 00:00、第二轮 12-10 00:00 截止；截止未交或不合规的由系统按 2/3/3 随机补齐后再公开。',
-        '管理端新增按队汇总与提交码导入；赛前即可预录第二轮阵容，排场与录分仍等第一轮打完。',
+        '管理端新增按队汇总与云端同步；赛前即可预录第二轮阵容，排场与录分仍等第一轮打完。',
         '伤退替补改为优先顶上本队本轮轮休队员（临时不受每人 3 场上限）。'
       ]
     },
@@ -2095,11 +2098,12 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
       (disabled ? ' disabled' : '') + (bad ? ' class="bad"' : '') + '>';
   }
   function ppl(list, fallback) {
-    if (!list || !list.length) return '<span class="pp"><b>' + esc(fallback || '—') + '</b></span>';
-    return list.map(function (n) {
+    const arr = list && list.length ? list : [fallback || '—'];
+    return arr.map(function (n) {
       const nm = n || '—';
-      if (nm === '搭档待定') return '<span class="pp"><b class="muted">搭档待定</b></span>';
-      return '<span class="pp">' + avatar(nm) + '<b>' + esc(nm) + '</b></span>';
+      const empty = nm === '—' || nm === '待上报' || nm === '搭档待定' || nm === '待选人' || nm === '待定';
+      return '<span class="pp">' + (empty ? '<span class="av av-empty"></span>' : avatar(nm)) +
+        '<b class="' + (empty ? 'muted' : '') + '">' + esc(nm) + '</b></span>';
     }).join('');
   }
   function gameRow(o) {
@@ -2611,7 +2615,7 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
       '<span class="st ' + (collected === subTeams.length ? 'ok' : '') + '">' +
       (subTeams.length ? (collected === subTeams.length ? '5 队齐' : '已齐 ' + collected + '/' + subTeams.length) : '待抽签') +
       ' · 截止 12-10 00:00' + (r2DuePassed() ? '（已截止）' : '') + '</span></div>' +
-      '<p class="adm-note">队长用专属链接填 4 场（每人 2–3 场），填完自动提交到本页；网络不通时可用提交码导入。' +
+      '<p class="adm-note">队长用专属链接填 4 场（每人 2–3 场），填完自动提交到本页。' +
       '截止后未交或不合规的，点「随机补齐」。</p>';
     subTeams.forEach(function (tid) {
       const s = subStatus(tid);
@@ -2629,13 +2633,8 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
           }).join(' · ');
         }).join('') + '</div></div>';
     });
-    if (!API_BASE) {
-      html += '<div class="field"><label>粘贴提交码（可一次粘多条，空格 / 换行分隔）</label>' +
-        '<textarea id="subCode" placeholder="DJ2.xxxx.xxxxxxxx"></textarea></div>';
-    }
     html += '<div class="row">' +
       (API_BASE ? '<button class="btn primary" data-act="cloud-pull">同步提交</button>' : '') +
-      (API_BASE ? '' : '<button class="btn primary" data-act="import-subs">导入提交码</button>') +
       '<button class="btn" data-act="random-fill">随机补齐未提交</button>' +
       '<span class="adm-note" style="margin:0">随机补齐按 2/3/3 场生成，公布前都可以重来。' +
       (API_BASE ? '队长提交后本页每 15 秒自动同步。' : '') + '</span></div></div>';
@@ -2889,7 +2888,6 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
     if (act === 'token-clear') return tokenClear();
     if (act === 'reset-scores') return resetScores();
     if (act === 'reset-all') return resetAll();
-    if (act === 'import-subs') return importSubs();
     if (act === 'cloud-pull') return cloudPull({});
     if (act === 'random-fill') return randomFillMissing();
     if (act === 'exit-admin') return exitAdmin();
@@ -3146,35 +3144,12 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
     if (!h) return false;
     return (await sha256Hex(TEAM_SALT + x.key)) === h;
   }
-  function b64urlEnc(str) {
-    return bytesToB64(new TextEncoder().encode(str)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-  }
-  function b64urlDec(s) {
-    let t = String(s || '').replace(/-/g, '+').replace(/_/g, '/');
-    while (t.length % 4) t += '=';
-    return new TextDecoder().decode(b64ToBytes(t));
-  }
   function fnvHex(str) {
     let h = 0x811c9dc5;
     for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
     return ('00000000' + h.toString(16)).slice(-8);
   }
-  function makeSubCode(payload) {
-    const json = JSON.stringify(payload);
-    return 'DJ2.' + b64urlEnc(json) + '.' + fnvHex(json);
-  }
-  function readSubCode(code) {
-    const s = String(code || '').replace(/\s+/g, '');
-    const m = /^DJ2\.([A-Za-z0-9_-]+)\.([0-9a-f]{8})$/.exec(s);
-    if (!m) throw new Error('提交码格式不对（应形如 DJ2.xxxx.xxxxxxxx）');
-    const json = b64urlDec(m[1]);
-    if (fnvHex(json) !== m[2]) throw new Error('提交码校验失败，可能没复制全');
-    let p;
-    try { p = JSON.parse(json); } catch (e) { throw new Error('提交码内容损坏'); }
-    if (!p || p.v !== SUB_V) throw new Error('提交码版本不符');
-    return p;
-  }
-  /* 草稿里每一场：{A:[男档,女档], B:[男档,女档]}，与提交码一致 */
+  /* 草稿里每一场：{A:[男档,女档], B:[男档,女档]}，与提交载荷一致 */
   function capDraftLoad(team) {
     try {
       const raw = localStorage.getItem(CAPTAIN_STORE + team);
@@ -3328,8 +3303,9 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
         return '<span class="cap-opp-chip">' + avatar(nm) + '<b>' + esc(nm) + '</b><i>' + t + '</i></span>';
       }).join('');
     };
-    return '<div class="cap-opp"><span class="gk">对手</span><span class="cap-opp-line">' +
-      '<span class="cap-og">男</span>' + one(0) + '<span class="cap-og">女</span>' + one(1) + '</span></div>';
+    return '<div class="cap-opp"><span class="gk">对手</span><div class="cap-opp-rows">' +
+      '<div class="cap-opp-row"><span class="cap-og">男</span>' + one(0) + '</div>' +
+      '<div class="cap-opp-row"><span class="cap-og">女</span>' + one(1) + '</div></div></div>';
   }
   function capRowHtml(team, oppId, d) {
     const r = capRow(d, oppId);
@@ -3340,11 +3316,10 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
     let html = '<div class="cap-card"><div class="cap-h"><b>vs ' + esc(opp ? opp.name : oppId) + '</b>' +
       '<span>' + (done ? '已配 2 组' : '待配 2 组') + '</span></div>' + capOppLine(team, oppId);
     ['A', 'B'].forEach(function (k) {
-      html += '<div class="cap-pairline"><span class="cap-pk">混双 ' + k + '</span>';
+      html += '<div class="cap-pairline"><span class="cap-pk">混双 ' + k + '</span><div class="cap-pairside">';
       [0, 1].forEach(function (gi) {
         const g = gi === 0 ? 'm' : 'f';
-        html += '<div class="pickrow">' + (gi === 1 ? '<span class="cap-plus">+</span>' : '') +
-          '<span class="gk">' + (gi === 0 ? '男' : '女') + '</span>';
+        html += '<div class="pickrow"><span class="gk">' + (gi === 0 ? '男' : '女') + '</span>';
         TAGS.forEach(function (tier) {
           const on = r[k][gi] === tier;
           const cnt = c[g][tier] || 0;
@@ -3358,7 +3333,7 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
         });
         html += '</div>';
       });
-      html += '</div>';
+      html += '</div></div>';
     });
     if (done) {
       const usedM = [r.A[0], r.B[0]], usedF = [r.A[1], r.B[1]];
@@ -3426,26 +3401,15 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
     }).join('') + '</div>';
 
     if (locked) {
-      html += '<div class="cap-valid">已截止：阵容锁定，如需变更请联系组织者。</div>';
-      if (!probs.length) {
-        html += '<div class="cap-acts"><button class="btn" data-cap="code">生成提交码</button>' +
-          '<button class="btn" data-cap="copy">复制提交码</button></div>' +
-          '<textarea id="capCode" class="cap-code" readonly placeholder="点上面的按钮生成"></textarea>';
-      }
+      html += '<div class="cap-valid">已截止：阵容锁定，如需变更请联系组织者。</div>' +
+        (API_BASE ? '<div class="cap-cloud" id="capCloud">' + esc(capCloudText(team.id, probs)) + '</div>' : '');
     } else {
       html += '<div class="cap-valid' + (probs.length ? ' bad' : ' ok') + '">' +
         (probs.length ? esc(probs.slice(0, 4).join('；')) + (probs.length > 4 ? ' …' : '') : '4 场配齐，每人 2–3 场') + '</div>' +
         '<div class="cap-acts">' +
         (API_BASE ? '<button class="btn primary" data-cap="cloud"' + (probs.length ? ' disabled' : '') + '>提交</button>' : '') +
-        (!API_BASE || capCloud.state === 'err'
-          ? '<button class="btn' + (API_BASE ? '' : ' primary') + '" data-cap="code"' + (probs.length ? ' disabled' : '') + '>生成提交码</button>' +
-            '<button class="btn" data-cap="copy">复制</button>'
-          : '') +
         '<button class="btn" data-cap="reset">清空本页</button>' +
         '<span class="adm-note" style="margin:0">草稿自动存本机，' + (d.savedAt ? '上次保存 ' + fmtTime(d.savedAt) : '还没保存过') + '</span></div>' +
-        ((!API_BASE || capCloud.state === 'err')
-          ? '<textarea id="capCode" class="cap-code" readonly placeholder="生成后复制发给组织者"></textarea>'
-          : '') +
         (API_BASE ? '<div class="cap-cloud" id="capCloud">' + esc(capCloudText(team.id, probs)) + '</div>' : '');
     }
     html += '<p class="adm-note" style="margin-top:10px">第一轮 12-04 00:00 截止并公布，第二轮 12-10 00:00 截止并公布。没交或不合规的由系统随机补齐。' +
@@ -3464,7 +3428,7 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
   function capAction(act, el) {
     const team = capTeamOf();
     if (!team) return false;
-    if (act !== 'code' && act !== 'copy' && r2DuePassed()) return false;
+    if (r2DuePassed()) return false;
     const d = capDraftLoad(team.id);
     if (act === 'pick') {
       if (el.disabled) return true;
@@ -3483,28 +3447,6 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
       capSetDraft(d);
       renderCaptain();
       capQueueSubmit();
-      return true;
-    }
-    if (act === 'code') {
-      const probs = capProblems(team.id, d);
-      if (probs.length) { toast(probs[0]); return true; }
-      const code = makeSubCode(capPayload(team.id, d));
-      const box = document.getElementById('capCode');
-      if (box) { box.value = code; box.removeAttribute('readonly'); box.focus(); box.select(); }
-      toast('提交码已生成，复制发给组织者');
-      return true;
-    }
-    if (act === 'copy') {
-      const box = document.getElementById('capCode');
-      if (!box || !box.value) { toast('先点「生成提交码」'); return true; }
-      const done = function () { toast('已复制，发给组织者'); };
-      const fallback = function () {
-        try { box.removeAttribute('readonly'); box.focus(); box.select(); document.execCommand('copy'); done(); }
-        catch (e) { toast('复制失败，请长按选择'); }
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(box.value).then(done).catch(fallback);
-      } else fallback();
       return true;
     }
     if (act === 'reset') {
@@ -3531,7 +3473,7 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
     if (!API_BASE) return '';
     if (capCloud.state === 'sending') return '正在提交…';
     if (capCloud.state === 'ok') return '已提交 ' + fmtTime(capCloud.at) + '，管理端已同步';
-    if (capCloud.state === 'err') return '提交失败：' + capCloud.err + '（可用提交码兜底）';
+    if (capCloud.state === 'err') return '提交失败：' + capCloud.err + '，请稍后重试';
     if (probs.length) return '4 场配完后自动提交';
     const at = capSubmittedAt(team);
     return at ? '上次提交 ' + fmtTime(at) : '还没提交';
@@ -3575,7 +3517,7 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
     return capCloud.state === 'ok';
   }
 
-  /* ---------------- 管理端：导入提交码 / 随机补齐 ---------------- */
+  /* ---------------- 管理端：云端同步 / 随机补齐 ---------------- */
   function subStatus(teamId) {
     const opps = teamIds().filter(function (x) { return x !== teamId; });
     let done = 0, rows = 0;
@@ -3614,9 +3556,9 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
     if (!p || typeof p !== 'object') throw new Error('提交内容为空');
     const team = String(p.t || '');
     const tm = teamById(team);
-    if (!tm) throw new Error('提交码里的队伍不存在：' + team);
+    if (!tm) throw new Error('提交里的队伍不存在：' + team);
     const opps = teamIds().filter(function (x) { return x !== team; });
-    if (!p.r2 || typeof p.r2 !== 'object') throw new Error('提交码缺少第二轮阵容');
+    if (!p.r2 || typeof p.r2 !== 'object') throw new Error('提交缺少第二轮阵容');
     const rows = {};
     const cnt = { m: {}, f: {} };
     opps.forEach(function (o) {
@@ -3730,23 +3672,6 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
       r2[o] = { A: [men[0], women[0]], B: [men[1], women[1]] };
     });
     return { v: SUB_V, t: team, at: isoBJ(), r2: r2, random: true };
-  }
-  function importSubs() {
-    if (role !== 'admin' || demo) return 0;
-    const box = document.getElementById('subCode');
-    const parts = String((box && box.value) || '').split(/[\s,，;；]+/).filter(Boolean);
-    if (!parts.length) { toast('先把队长发来的提交码粘进来'); return 0; }
-    let ok = 0;
-    const errs = [];
-    parts.forEach(function (code) {
-      try { applySubmission(readSubCode(code)); ok++; }
-      catch (e) { errs.push(String((e && e.message) || e)); }
-    });
-    if (box) box.value = '';
-    if (ok) { save(); render(); }
-    toast(ok ? ('已导入 ' + ok + ' 队' + (errs.length ? '，' + errs.length + ' 条失败：' + errs[0] : ''))
-      : ('导入失败：' + (errs[0] || '未知错误')));
-    return ok;
   }
   let cloudTimer = null;
   async function cloudPull(opts) {
@@ -4599,12 +4524,9 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
     /* 队长填报 */
     get captain() { return captain; },
     verifyCaptain: verifyCaptain,
-    makeSubCode: makeSubCode,
-    readSubCode: readSubCode,
     applySubmission: applySubmission,
     randomFillTeam: randomFillTeam,
     randomFillMissing: randomFillMissing,
-    importSubs: importSubs,
     subStatus: subStatus,
     capPayload: capPayload,
     capProblems: capProblems,
