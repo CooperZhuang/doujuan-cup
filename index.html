@@ -1074,7 +1074,7 @@ html[data-role="captain"] #captainSec{display:block}
 
 <script>
 /* 构建时替换：口令校验哈希 / 头像表 / 初始数据 / 页面版本号 */
-window.__BUILD_ID__ = "58dd404e60f5";
+window.__BUILD_ID__ = "5cc0e36dd536";
 window.__ADMIN_HASH__ = "6c9807c414a6a4221682f473c1cc6e666c52be678797c1edc79cee3b55089c34";
 window.__API_BASE__ = "https://doujuan-cup-api.pages.dev/api";
 window.__TEAM_HASHES__ = {"T1":"3cc031f019500587844f25b903531781dfe3d890f62d3bf0b45e7d2d98522a31","T2":"8ed8b80df69fa3671819062679b02235f1e7c9f460dab3612392ff097e114197","T3":"eaeba9f22a09147cea3b0478c04a8596aa875a9b749edca40a7f758fbf9dbceb","T4":"4bf0bb5b304c9d7b447ad99af145b25c38d0cb0cbca524617112f12202324612","T5":"3865ed27e47f213c3025d880e1ede239507fb0f8710cc5bc921a30aeef437e7a"};
@@ -2629,11 +2629,13 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
           }).join(' · ');
         }).join('') + '</div></div>';
     });
-    html += '<div class="field"><label>粘贴提交码（可一次粘多条，空格 / 换行分隔）</label>' +
-      '<textarea id="subCode" placeholder="DJ2.xxxx.xxxxxxxx"></textarea></div>' +
-      '<div class="row">' +
+    if (!API_BASE) {
+      html += '<div class="field"><label>粘贴提交码（可一次粘多条，空格 / 换行分隔）</label>' +
+        '<textarea id="subCode" placeholder="DJ2.xxxx.xxxxxxxx"></textarea></div>';
+    }
+    html += '<div class="row">' +
       (API_BASE ? '<button class="btn primary" data-act="cloud-pull">同步提交</button>' : '') +
-      '<button class="btn' + (API_BASE ? '' : ' primary') + '" data-act="import-subs">导入提交码</button>' +
+      (API_BASE ? '' : '<button class="btn primary" data-act="import-subs">导入提交码</button>') +
       '<button class="btn" data-act="random-fill">随机补齐未提交</button>' +
       '<span class="adm-note" style="margin:0">随机补齐按 2/3/3 场生成，公布前都可以重来。' +
       (API_BASE ? '队长提交后本页每 15 秒自动同步。' : '') + '</span></div></div>';
@@ -2654,7 +2656,7 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
       '<span>' + (state.r2Public
         ? '所有人能看到 5 队对 4 个对手的第二轮阵容；如需撤回可点右侧按钮。'
         : '12 月 10 日 0 点公布；在此之前第二轮预录不会写进对外数据。') + '</span></div>' +
-      '<button class="btn' + (state.r2Public ? '' : ' primary') + '" data-act="toggle-r2"' + (state.revealed ? '' : ' disabled') + '>' +
+      '<button class="btn' + (state.r2Public ? '' : ' primary') + '" data-act="toggle-r2">' +
       (state.r2Public ? '撤回第二轮公布' : '公布第二轮阵容') + '</button></div>' +
       (!state.revealed && !sealKeyGet()
         ? '<p class="rev-warn">提示：未公开数据需使用口令加密同步。请点底部「退出管理端」后重新输入一次管理口令，再发布或自动同步。</p>'
@@ -2994,7 +2996,6 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
     }
     state.revealed = next;
     if (next) delete state.sealed;
-    else state.r2Public = false;
     save();
     render();
     toast(next ? '已公布第一轮混双与赛程' : '已切换为仅管理员可见');
@@ -3002,7 +3003,6 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
   }
   function toggleR2Public(forceVal) {
     if (role !== 'admin' || demo) return false;
-    if (!state.revealed) { toast('先公布第一轮混双与赛程'); return false; }
     const next = typeof forceVal === 'boolean' ? forceVal : !state.r2Public;
     if (next && Date.now() < tsMs(R2_DUE)) {
       if (!confirm('还没到 12 月 10 日 0 点，现在公布第二轮阵容？')) return false;
@@ -3437,11 +3437,15 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
         (probs.length ? esc(probs.slice(0, 4).join('；')) + (probs.length > 4 ? ' …' : '') : '4 场配齐，每人 2–3 场') + '</div>' +
         '<div class="cap-acts">' +
         (API_BASE ? '<button class="btn primary" data-cap="cloud"' + (probs.length ? ' disabled' : '') + '>提交</button>' : '') +
-        '<button class="btn' + (API_BASE ? '' : ' primary') + '" data-cap="code"' + (probs.length ? ' disabled' : '') + '>生成提交码</button>' +
-        '<button class="btn" data-cap="copy">复制</button>' +
+        (!API_BASE || capCloud.state === 'err'
+          ? '<button class="btn' + (API_BASE ? '' : ' primary') + '" data-cap="code"' + (probs.length ? ' disabled' : '') + '>生成提交码</button>' +
+            '<button class="btn" data-cap="copy">复制</button>'
+          : '') +
         '<button class="btn" data-cap="reset">清空本页</button>' +
         '<span class="adm-note" style="margin:0">草稿自动存本机，' + (d.savedAt ? '上次保存 ' + fmtTime(d.savedAt) : '还没保存过') + '</span></div>' +
-        '<textarea id="capCode" class="cap-code" readonly placeholder="生成后复制发给组织者"></textarea>' +
+        ((!API_BASE || capCloud.state === 'err')
+          ? '<textarea id="capCode" class="cap-code" readonly placeholder="生成后复制发给组织者"></textarea>'
+          : '') +
         (API_BASE ? '<div class="cap-cloud" id="capCloud">' + esc(capCloudText(team.id, probs)) + '</div>' : '');
     }
     html += '<p class="adm-note" style="margin-top:10px">第一轮 12-04 00:00 截止并公布，第二轮 12-10 00:00 截止并公布。没交或不合规的由系统随机补齐。' +
