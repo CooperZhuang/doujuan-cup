@@ -1198,7 +1198,7 @@ html[data-role="captain"] #captainSec{display:block}
 
 <script>
 /* 构建时替换：口令校验哈希 / 头像表 / 初始数据 / 页面版本号 */
-window.__BUILD_ID__ = "e965eff6644f";
+window.__BUILD_ID__ = "0d09e108916e";
 window.__ADMIN_HASH__ = "6c9807c414a6a4221682f473c1cc6e666c52be678797c1edc79cee3b55089c34";
 window.__API_BASE__ = "https://doujuan-cup-api.pages.dev/api";
 window.__TEAM_HASHES__ = {"T1":"648d2d4392e59cdeca809fd4bca05a12510c0af6e7b504bf3d50934b225c6e7f","T2":"34fb2a395bc057bd3338a64cd4f9f0647ab695a8a127ce7ec914c46536fac46b","T3":"1272d37171b1cc5d32151304ca81c040e17ebdc0b2be601c1463f32dffa3c346","T4":"25d8ce255a41ce73279429aa937428f36ac38d0876fef97f4c9d5065eeefcf35","T5":"892b9657f111d69fdb536e2149cd5f6a72c08638bcb8ec24f1518986c3d41f1e"};
@@ -1243,6 +1243,15 @@ window.__INITIAL_DATA__ = {"v":1,"settings":{"date":"2026-12-12 周六 09:00–1
   /* 队长提交收件（Cloudflare Pages Functions）；构建时注入，为空则队长页不显示提交入口 */
   const API_BASE = (window.__API_BASE__ || '').replace(/\/$/, '');
   const CHANGELOG = [
+    {
+      id: '20261211-kh',
+      at: '2026-12-11 16:30',
+      title: '可乐换成 KH，KH 头像上线',
+      items: [
+        '「可乐」统一换成「KH」：名单、混双搭档、队伍卡与已公布的第二轮阵容同步更新。',
+        'KH 使用指定头像；更新日志补记这条换人。'
+      ]
+    },
     {
       id: '20261210-prizes',
       at: '2026-12-10 09:20',
